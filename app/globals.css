@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: #f8f6f0;
+  color: #171714;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+::selection {
+  background: #d7bc83;
+  color: #171714;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition: color 180ms ease, background-color 180ms ease,
+    border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8b887e;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-space {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  .eyebrow {
+    @apply mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-gold;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-gold;
+  }
+
+  .section-title {
+    @apply text-[2.45rem] font-normal leading-[1.06] tracking-[-0.035em] text-ink sm:text-5xl lg:text-6xl;
+  }
+
+  .body-copy {
+    @apply text-[15px] leading-7 text-black/60 sm:text-base sm:leading-8;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-3 bg-gold px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white hover:-translate-y-0.5 hover:bg-[#8e6d35] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-gold-light focus:ring-offset-2;
+  }
+
+  .button-outline {
+    @apply inline-flex items-center justify-center gap-3 border border-current px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] hover:-translate-y-0.5 hover:bg-white hover:text-ink focus:outline-none focus:ring-2 focus:ring-gold-light focus:ring-offset-2;
+  }
+
+  .image-zoom img {
+    @apply transition duration-700 ease-out;
+  }
+
+  .image-zoom:hover img {
+    @apply scale-[1.035];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
